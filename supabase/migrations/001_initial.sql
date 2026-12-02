@@ -1,0 +1,18 @@
+create table public.admins (user_id uuid primary key references auth.users(id) on delete cascade);
+alter table public.admins enable row level security;
+create policy admin_self on public.admins for select to authenticated using (user_id=auth.uid());
+create function public.is_admin() returns boolean language sql stable security definer set search_path='' as $$ select exists(select 1 from public.admins where user_id=auth.uid()) $$;
+revoke all on function public.is_admin() from public;
+grant execute on function public.is_admin() to authenticated, anon;
+create table public.properties (slug text primary key check(slug ~ '^[a-z0-9-]{1,100}$'), title text not null check(length(title) between 1 and 150), city text not null check(city in ('Paphos','Limassol','Larnaca')), type text not null check(type in ('Villa','Apartment')), price integer not null check(price>0), beds integer not null check(beds between 0 and 30), area integer not null check(area>0), image text not null, description text not null check(length(description) between 1 and 5000), published boolean not null default false);
+alter table public.properties enable row level security;
+create policy published_read on public.properties for select to anon,authenticated using(published or public.is_admin());
+create policy admin_write on public.properties for all to authenticated using(public.is_admin()) with check(public.is_admin());
+create table public.enquiries (id uuid primary key default gen_random_uuid(), created_at timestamptz not null default now(), property_slug text references public.properties(slug) on delete set null, name text not null check(length(name) between 1 and 120), email text not null check(length(email) between 3 and 254), message text not null check(length(message) between 1 and 2000), status text not null default 'new' check(status in ('new','contacted','closed')));
+alter table public.enquiries enable row level security;
+create policy admin_read_enquiries on public.enquiries for select to authenticated using(public.is_admin());
+create policy admin_update_enquiries on public.enquiries for update to authenticated using(public.is_admin()) with check(public.is_admin());
+revoke all on public.enquiries from anon, authenticated;
+grant select,update on public.enquiries to authenticated;
+insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types) values ('property-images','property-images',true,5242880,array['image/jpeg','image/png','image/webp']);
+create policy admin_upload on storage.objects for insert to authenticated with check(bucket_id='property-images' and public.is_admin());

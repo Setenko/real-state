@@ -1,0 +1,1 @@
+import Dashboard from "./dashboard";export const metadata={title:"Administration",robots:{index:false,follow:false}};export default function Page(){return <main className="section"><p className="eyebrow">PRIVATE WORKSPACE</p><h1>Property management</h1><Dashboard/></main>}
