@@ -1,0 +1,1 @@
+import type {MetadataRoute} from "next";import {site,cities} from "./data";export default function sitemap():MetadataRoute.Sitemap{return ["","/properties",...cities.map(c=>"/locations/"+c.toLowerCase())].map(path=>({url:site+path}))}

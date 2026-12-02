@@ -1,0 +1,1 @@
+import Search from "../search"; export const metadata={title:"Properties for Sale in Cyprus",description:"Browse demonstration villas and apartments by location, price and bedrooms.",alternates:{canonical:"/properties"}};export default function Page(){return <main className="section"><p className="eyebrow">THE COLLECTION</p><h1>Properties for sale in Cyprus</h1><Search/></main>}

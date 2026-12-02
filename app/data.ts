@@ -1,0 +1,5 @@
+export const properties = [
+{slug:"coral-bay-villa",title:"Coral Bay Sea View Villa",city:"Paphos",type:"Villa",price:1250000,beds:4,area:280,image:"photo-1613490493576-7fde63acd811",description:"A demonstration listing for a contemporary villa with generous outdoor living space."},
+{slug:"limassol-residence",title:"Limassol Contemporary Residence",city:"Limassol",type:"Apartment",price:685000,beds:3,area:145,image:"photo-1600607687939-ce8a6c25118c",description:"A demonstration listing for a refined apartment with an open-plan interior."},
+{slug:"larnaca-retreat",title:"Larnaca Coastal Retreat",city:"Larnaca",type:"Villa",price:495000,beds:3,area:190,image:"photo-1600596542815-ffad4c1539a9",description:"A demonstration listing for a light-filled coastal home."}
+]; export const cities=["Paphos","Limassol","Larnaca"]; export const money=(n:number)=>new Intl.NumberFormat("en-IE",{style:"currency",currency:"EUR",maximumFractionDigits:0}).format(n); export const photo=(id:string)=>"https://images.unsplash.com/"+id+"?auto=format&fit=crop&w=1200&q=80"; export const site=process.env.SITE_URL || "http://localhost:3000";
